@@ -1,0 +1,54 @@
+---
+import Pane from './Pane.astro';
+import { skills, education } from '../data/resume';
+const entries = Object.entries(skills);
+---
+
+<Pane id="skills" command="cat skills.json" heading="Skills & education">
+  <div class="code" role="group" aria-label="Skills">
+    <span class="p brace">{'{'}</span>
+    {entries.map(([key, list], i) => (
+      <div class="line">
+        <span class="k">"{key}"</span><span class="p">: [</span>
+        {list.map((s, j) => (
+          <span class="item"><span class="s">"{s}"</span>{j < list.length - 1 && <span class="p">,</span>}</span>
+        ))}
+        <span class="p">]{i < entries.length - 1 ? ',' : ''}</span>
+      </div>
+    ))}
+    <span class="p brace">{'}'}</span>
+  </div>
+
+  <h3 class="sub mono"><span class="muted">#</span> education</h3>
+  <ul class="edu">
+    {education.map((e) => (
+      <li>
+        <strong>{e.school}</strong>
+        <span class="muted"> — {e.detail} · {e.location}</span>
+      </li>
+    ))}
+  </ul>
+</Pane>
+
+<style>
+  .code {
+    margin: 0 0 2rem;
+    padding: 1.1rem 1.2rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    line-height: 1.8;
+  }
+  .brace { display: block; }
+  .line { padding-left: 2ch; }
+  .item { display: inline-block; margin-right: 0.6ch; white-space: nowrap; }
+  .k { color: var(--accent-3); }
+  .s { color: var(--accent); }
+  .p { color: var(--muted); }
+  .sub { font-size: 1rem; margin-bottom: 0.75rem; }
+  .edu { margin: 0; padding-left: 1.1rem; }
+  .edu li { margin-bottom: 0.35rem; }
+  .edu li::marker { content: '→  '; color: var(--accent); font-family: var(--mono); }
+</style>

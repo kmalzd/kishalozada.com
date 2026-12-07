@@ -1,0 +1,16 @@
+---
+import Pane from './Pane.astro';
+import { profile } from '../data/resume';
+---
+
+<Pane id="about" command="cat about.md" heading="About">
+  <p class="lead">{profile.summary}</p>
+  <p class="now mono">
+    <span class="muted">currently →</span> <span class="accent">{profile.currently}</span>
+  </p>
+</Pane>
+
+<style>
+  .lead { max-width: 64ch; margin: 0 0 1rem; color: var(--muted); font-size: 1.02rem; }
+  .now { margin: 0; font-size: 0.85rem; }
+</style>

@@ -1,0 +1,71 @@
+---
+import Pane from './Pane.astro';
+import { experience } from '../data/resume';
+
+// Decorative short "commit hash" per role.
+const hash = (s: string) => {
+  let h = 0;
+  for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return h.toString(16).padStart(7, '0').slice(0, 7);
+};
+---
+
+<Pane id="experience" command="git log --career" heading="Experience">
+  <ol class="log">
+    {experience.map((role) => (
+      <li class="row">
+        <p class="when mono">
+          <span>{role.start} — {role.end}</span>
+          <span class="commit">{hash(role.title + role.company + role.start)}</span>
+        </p>
+        <div class="what">
+          <h3 class="role">
+            {role.title} <span class="at">· {role.company}</span>
+          </h3>
+          <p class="loc mono">{role.location}</p>
+          <p class="summary">{role.summary}</p>
+          <ul class="bullets">
+            {role.bullets.map((b) => <li>{b}</li>)}
+          </ul>
+          <ul class="chips" aria-label="Technologies">
+            {role.tech.map((t) => <li class="chip">{t}</li>)}
+          </ul>
+        </div>
+      </li>
+    ))}
+  </ol>
+</Pane>
+
+<style>
+  .log { list-style: none; margin: 0 -1rem; padding: 0; display: grid; gap: 0.5rem; }
+  .row {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    gap: 1rem;
+    padding: 1rem;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .row:hover { background: var(--chip-bg); border-color: var(--border); }
+
+  .when { margin: 0.2rem 0 0; font-size: 0.72rem; color: var(--muted); display: flex; flex-direction: column; gap: 0.2rem; text-transform: uppercase; letter-spacing: 0.03em; }
+  .commit { color: var(--accent-2); text-transform: none; }
+
+  .role { font-size: 1.02rem; font-family: var(--sans); font-weight: 600; }
+  .row:hover .role { color: var(--accent); }
+  .at { color: var(--text); font-weight: 500; }
+  .row:hover .at { color: var(--accent); }
+  .loc { margin: 0.15rem 0 0.6rem; font-size: 0.78rem; color: var(--muted); }
+  .summary { margin: 0 0 0.6rem; color: var(--muted); font-size: 0.95rem; }
+  .bullets { margin: 0 0 0.9rem; padding-left: 1.1rem; font-size: 0.95rem; }
+  .bullets li { margin-bottom: 0.35rem; }
+  .bullets li::marker { content: '→  '; color: var(--accent); font-family: var(--mono); }
+
+  @media (max-width: 640px) {
+    .log { margin: 0; }
+    .row { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; padding: 0.75rem 0; }
+    .row:hover { background: none; border-color: transparent; }
+    .when { flex-direction: row; gap: 0.75rem; }
+  }
+</style>

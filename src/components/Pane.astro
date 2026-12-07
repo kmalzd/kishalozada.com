@@ -1,0 +1,29 @@
+---
+// One section inside the terminal: `~/id $ command`, then a heading and content.
+interface Props {
+  id: string;
+  command: string;
+  heading: string;
+}
+const { id, command, heading } = Astro.props;
+---
+
+<section id={id} class="pane" aria-labelledby={`${id}-h`}>
+  <p class="prompt mono" aria-hidden="true">
+    <span class="accent">kisha@portfolio</span><span class="muted">:</span><span class="path">~/{id}</span><span class="muted"> $</span> {command}
+  </p>
+  <h2 id={`${id}-h`} class="heading">{heading}</h2>
+  <slot />
+</section>
+
+<style>
+  .pane { scroll-margin-top: 56px; }
+  .pane + :global(.pane) {
+    margin-top: 2.75rem;
+    padding-top: 2.25rem;
+    border-top: 1px dashed var(--border);
+  }
+  .prompt { margin: 0 0 0.4rem; font-size: 0.82rem; overflow-wrap: anywhere; }
+  .path { color: var(--accent-2); }
+  .heading { font-size: clamp(1.2rem, 2.6vw, 1.5rem); margin-bottom: 1.25rem; }
+</style>

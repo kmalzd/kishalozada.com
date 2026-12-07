@@ -1,0 +1,78 @@
+---
+import Pane from './Pane.astro';
+import Icon from './Icon.astro';
+
+const repo = 'https://github.com/kmalzd/blush-fox';
+---
+
+<Pane id="projects" command="ls" heading="Projects">
+  <article class="project">
+    <div class="head">
+      <h3>Blush Fox</h3>
+      <a class="gh" href={repo} target="_blank" rel="noopener" aria-label="Blush Fox on GitHub">
+        <Icon name="github" size={20} />
+      </a>
+    </div>
+    <p class="desc">
+      A rose-pink Oh My Zsh prompt based on Fox, with blush text, emoji accents, and Git branch status.
+    </p>
+
+    <figure class="preview mono">
+      <div>
+        <span class="frame">┌[</span><span class="username">alex</span> 🌸 MacBookPro<span class="frame">]</span><span class="username">-</span><span class="frame">(</span>~/Projects<span class="frame">)-[</span>🌿 main <span class="clean">✔</span><span class="frame">]-</span>
+      </div>
+      <div><span class="frame">└&gt;</span> ✨</div>
+      <figcaption>Example prompt in a Git repository</figcaption>
+    </figure>
+
+    <ul class="chips" aria-label="Technologies">
+      <li class="chip">Zsh</li>
+      <li class="chip">Oh My Zsh</li>
+      <li class="chip">Shell</li>
+    </ul>
+
+    <a class="repo mono" href={repo} target="_blank" rel="noopener">
+      github.com/kmalzd/blush-fox <Icon name="arrow" size={14} />
+    </a>
+  </article>
+</Pane>
+
+<style>
+  .project {
+    padding: 1.1rem 1.2rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+    max-width: 640px;
+  }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  h3 { font-size: 1.05rem; }
+  .gh { color: var(--muted); display: grid; place-items: center; padding: 0.25rem; border-radius: 6px; }
+  .gh:hover { color: var(--accent); }
+  .desc { color: var(--muted); margin: 0.5rem 0 1rem; }
+
+  .preview {
+    margin: 0 0 1rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid #6e4555;
+    border-radius: 0.5rem;
+    background: #25222a;
+    color: #f5e3e0;
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+  }
+  .frame { color: #d282a6; }
+  .username { color: #e8b4bc; }
+  .clean { color: #92a38f; }
+  figcaption { margin-top: 0.5rem; font-size: 0.75rem; color: #c4a9b0; }
+
+  .repo {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .repo:hover { text-decoration: underline; }
+  .repo :global(svg) { vertical-align: -2px; }
+</style>
