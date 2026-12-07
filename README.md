@@ -1,6 +1,6 @@
 # Kisha Lozada — Software Engineer Portfolio
 
-**Live site → [kmalzd.github.io](https://kmalzd.github.io)**
+**Live site → [kishalozada.com](https://kishalozada.com)**
 
 I'm a software engineer with 5+ years of experience building web applications, from early-stage startups to consumer platforms serving 150K+ daily users. This repository is the source for my portfolio. I designed and built it from scratch, and it's a small example of how I like to work: accessible, fast, and easy to maintain.
 
@@ -25,7 +25,7 @@ The design is a terminal window. A sticky sidebar holds who I am and how to reac
 - **Small, single-purpose components.** `Terminal`, `Pane`, `Sidebar` and `Icon` are reusable building blocks, and each section is its own component.
 - **Thoughtful details.**
   - Light and dark themes follow the visitor's system setting and remember their choice.
-  - Each tab can be linked directly, for example [`/#experience`](https://kmalzd.github.io/#experience).
+  - Each tab can be linked directly, for example [`/#experience`](https://kishalozada.com/#experience).
   - The email address is put together in the browser to cut down on scraping.
   - The layout is responsive from 360px up.
 - **Automated deploys.** Every push to `main` builds and publishes the site through GitHub Actions.
@@ -70,15 +70,22 @@ npm run preview   # serve the production build
 
 ## Deployment
 
-Pushing to `main` runs [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which builds the site and publishes it to GitHub Pages.
+Pushing to `main` runs [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which builds the site and publishes it to GitHub Pages. The site is served from the custom domain **kishalozada.com**, set in [`public/CNAME`](public/CNAME) and `site` in [`astro.config.mjs`](astro.config.mjs).
 
 <details>
-<summary>Using a custom domain</summary>
+<summary>DNS setup for the custom domain</summary>
 
-1. Add `public/CNAME` containing the domain, e.g. `kishalozada.dev`.
-2. Set `site` in `astro.config.mjs` to `https://kishalozada.dev`.
-3. Add DNS records: `A` records for `@` pointing to `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`, plus a `CNAME` for `www` pointing to `kmalzd.github.io`.
-4. In **Settings → Pages**, enter the domain and turn on **Enforce HTTPS**.
+At the domain registrar:
+
+| Type | Host | Value |
+| --- | --- | --- |
+| `A` | `@` | `185.199.108.153` |
+| `A` | `@` | `185.199.109.153` |
+| `A` | `@` | `185.199.110.153` |
+| `A` | `@` | `185.199.111.153` |
+| `CNAME` | `www` | `kmalzd.github.io` |
+
+Then, in the repo's **Settings → Pages**, set the custom domain to `kishalozada.com` and turn on **Enforce HTTPS** once the certificate is issued.
 
 </details>
 

@@ -2,8 +2,8 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// When you buy a custom domain: change `site` to it and add public/CNAME (see README).
+// Served from the custom domain in public/CNAME (see README → Deployment).
 export default defineConfig({
-  site: 'https://kmalzd.github.io',
+  site: 'https://kishalozada.com',
   integrations: [sitemap()],
 });
