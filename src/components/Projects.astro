@@ -3,9 +3,36 @@ import Pane from './Pane.astro';
 import Icon from './Icon.astro';
 
 const repo = 'https://github.com/kmalzd/blush-fox';
+const portfolioRepo = 'https://github.com/kmalzd/kishalozada.com';
 ---
 
 <Pane id="projects" command="ls" heading="Projects">
+  <div class="list">
+  <article class="project">
+    <div class="head">
+      <h3>kishalozada.com</h3>
+      <a class="gh" href={portfolioRepo} target="_blank" rel="noopener" aria-label="Portfolio source on GitHub">
+        <Icon name="github" size={20} />
+      </a>
+    </div>
+    <p class="desc">
+      This portfolio: a terminal-themed site with accessible tabs, light and dark themes, and automatic deploys to
+      GitHub Pages. It's fully static, and its only JavaScript is a few small scripts.
+    </p>
+
+    <ul class="chips" aria-label="Technologies">
+      <li class="chip">Astro</li>
+      <li class="chip">TypeScript</li>
+      <li class="chip">CSS</li>
+      <li class="chip">Accessibility</li>
+      <li class="chip">GitHub Actions</li>
+    </ul>
+
+    <a class="repo mono" href={portfolioRepo} target="_blank" rel="noopener">
+      github.com/kmalzd/kishalozada.com <Icon name="arrow" size={14} />
+    </a>
+  </article>
+
   <article class="project">
     <div class="head">
       <h3>Blush Fox</h3>
@@ -35,15 +62,16 @@ const repo = 'https://github.com/kmalzd/blush-fox';
       github.com/kmalzd/blush-fox <Icon name="arrow" size={14} />
     </a>
   </article>
+  </div>
 </Pane>
 
 <style>
+  .list { display: grid; gap: 1rem; max-width: 640px; }
   .project {
     padding: 1.1rem 1.2rem;
     border: 1px solid var(--border);
     border-radius: var(--radius);
     background: var(--bg);
-    max-width: 640px;
   }
   .head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
   h3 { font-size: 1.05rem; }
