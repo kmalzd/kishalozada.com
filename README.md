@@ -1,6 +1,6 @@
 # Kisha Lozada — Software Engineer Portfolio
 
-**Live site → [kishalozada.com](https://kishalozada.com)**
+**Live site → [kmalzd.github.io/kishalozada.com](https://kmalzd.github.io/kishalozada.com/)**
 
 I'm a software engineer with 5+ years of experience building web applications, from early-stage startups to consumer platforms serving 150K+ daily users. This repository is the source for my portfolio. I designed and built it from scratch, and it's a small example of how I like to work: accessible, fast, and easy to maintain.
 
@@ -25,7 +25,7 @@ The design is a terminal window. A sticky sidebar holds who I am and how to reac
 - **Small, single-purpose components.** `Terminal`, `Pane`, `Sidebar` and `Icon` are reusable building blocks, and each section is its own component.
 - **Thoughtful details.**
   - Light and dark themes follow the visitor's system setting and remember their choice.
-  - Each tab can be linked directly, for example [`/#experience`](https://kishalozada.com/#experience).
+  - Each tab can be linked directly, for example [`/#experience`](https://kmalzd.github.io/kishalozada.com/#experience).
   - The email address is put together in the browser to cut down on scraping.
   - The layout is responsive from 360px up.
 - **Automated deploys.** Every push to `main` builds and publishes the site through GitHub Actions.
@@ -70,7 +70,7 @@ npm run preview   # serve the production build
 
 ## Deployment
 
-Pushing to `main` runs [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which builds the site and publishes it to GitHub Pages. The site is served from the custom domain **kishalozada.com**, set in [`public/CNAME`](public/CNAME) and `site` in [`astro.config.mjs`](astro.config.mjs).
+Pushing to `main` runs [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which builds the site and publishes it to GitHub Pages. For now it is served at **kmalzd.github.io/kishalozada.com**, set by `site` and `base` in [`astro.config.mjs`](astro.config.mjs). To move to the custom domain **kishalozada.com**, set `site` to `https://kishalozada.com`, remove `base`, and add `public/CNAME` containing the domain.
 
 <details>
 <summary>DNS setup for the custom domain</summary>
