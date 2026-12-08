@@ -131,8 +131,8 @@ h1, h2, h3 { font-family: var(--mono); line-height: 1.25; margin: 0; }
 @media (min-width: 1024px) {
   .layout {
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: 4rem;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    gap: 2rem;
     align-items: start;
   }
 }

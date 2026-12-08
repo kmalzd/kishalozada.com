@@ -50,7 +50,7 @@ export const experience: Role[] = [
       'Spearheaded the migration of a legacy frontend to Vue 3 and Vite, reducing page load times by 40%.',
       'Developed and optimized responsive interfaces with Vue.js, JavaScript, HTML5, Sass and Vite, improving performance, accessibility and code quality.',
     ],
-    tech: ['TypeScript', 'React', 'Next.js', 'Vue.js', 'React Query', 'Redux', 'SSR', 'Vite', 'GitHub Actions', 'AWS'],
+    tech: ['TypeScript', 'React', 'Next.js', 'Vue.js', 'TanStack Query', 'Redux', 'SSR', 'Vite', 'GitHub Actions', 'AWS'],
   },
   {
     title: 'Associate Software Engineer',
@@ -194,7 +194,7 @@ export const caseStudies: CaseStudy[] = [
 
 export const skills: Record<string, string[]> = {
   languages: ['TypeScript', 'JavaScript', 'Java', 'PHP'],
-  frontend: ['React', 'Next.js', 'Vue.js', 'HTML5', 'CSS/SCSS', 'React Query', 'Redux', 'Vuex', 'Pinia', 'Vite', 'Webpack'],
+  frontend: ['React', 'Next.js', 'Vue.js', 'HTML5', 'CSS/SCSS', 'TanStack Query', 'Redux', 'Vuex', 'Pinia', 'Vite', 'Webpack'],
   backend: ['Node.js', 'Express', 'REST APIs', 'Auth0', 'MongoDB', 'MySQL', 'AWS'],
   testing: ['Jest', 'Vitest', 'Playwright', 'Storybook'],
   practices: ['Accessibility', 'Performance', 'Responsive Design', 'Code Reviews', 'A/B Testing', 'Agile/Scrum', 'GitHub Actions', 'Figma'],
