@@ -91,4 +91,4 @@ Then, in the repo's **Settings → Pages**, set the custom domain to `kishalozad
 
 ## Credits
 
-The color palette is from [Coolors](https://coolors.co/palette/f5e3e0-e8b4bc-d282a6-6e4555-3a3238). The icons are from [Tabler Icons](https://tabler.io/icons) (MIT). The layout was inspired by the portfolios of [Brittany Chiang](https://brittanychiang.com) and [Kristina Lagasca](https://kristinalagasca.com).
+The color palette is from [Coolors](https://coolors.co/palette/f5e3e0-e8b4bc-d282a6-6e4555-3a3238). The icons are from [Tabler Icons](https://tabler.io/icons) (MIT).
